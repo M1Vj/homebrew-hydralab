@@ -6,7 +6,7 @@ class Hydralab < Formula
   url "https://github.com/M1Vj/HydraLab/releases/download/v1.0.0/hydralab-1.0.0.tar.gz"
   sha256 "844e620412d2fb337d804733b011f1df065ee6ee0a6959f8dc0077e322f6ba49"
   license "MIT"
-  revision 1
+  revision 2
 
   depends_on "rust" => :build
   depends_on "libxml2"
@@ -66,8 +66,8 @@ class Hydralab < Formula
   end
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/3b/72/5562aabb8dd7181e8e860622a38bea08d17842b99ecd4c91f84ac95251b0/anyio-4.14.1.tar.gz"
-    sha256 "8d648a3544c1a700e3ff78615cd679e4c5c3f149904287e73687b2596963629e"
+    url "https://files.pythonhosted.org/packages/61/cc/a381afa6efea9f496eff839d4a6a1aed3bfafc7b3ab4b0d1b243a12573dd/anyio-4.14.2.tar.gz"
+    sha256 "cfa139f3ed1a23ee8f88a145ddb5ac7605b8bbfd8592baacd7ce3d8bb4313c7f"
   end
 
   resource "bibtexparser" do
@@ -76,8 +76,8 @@ class Hydralab < Formula
   end
 
   resource "certifi" do
-    url "https://files.pythonhosted.org/packages/c9/c7/424b75da314c1045981bd9777432fad05a9e0c69daa4ed7e308bbaffe405/certifi-2026.6.17.tar.gz"
-    sha256 "024c88eeec92ca068db80f02b8b07c9cef7b9fe261d1d535abfd5abd6f6af432"
+    url "https://files.pythonhosted.org/packages/7e/eb/a2aa1ac3ea30dd3f30ca57f40232138b6b0040719316ecb85daf61167771/certifi-2026.10.18.tar.gz"
+    sha256 "b9995d97b64d0431a5af837d8ca8cd6238104d1f319f04bd93ea43124d6c861e"
   end
 
   resource "citeproc-py" do
@@ -156,8 +156,8 @@ class Hydralab < Formula
   end
 
   resource "mako" do
-    url "https://files.pythonhosted.org/packages/00/62/791b31e69ae182791ec67f04850f2f062716bbd205483d63a215f3e062d3/mako-1.3.12.tar.gz"
-    sha256 "9f778e93289bd410bb35daadeb4fc66d95a746f0b75777b942088b7fd7af550a"
+    url "https://files.pythonhosted.org/packages/05/7f/0b891a82379ffd96d2d8cc6d435fb1055cdaed52829287f81d2a43fd71cb/mako-1.4.2.tar.gz"
+    sha256 "7227a060ee3af55a493af61d73d6beef13044b81dba9586736c13945f09464ce"
   end
 
   resource "markupsafe" do
@@ -201,8 +201,8 @@ class Hydralab < Formula
   end
 
   resource "pypdf" do
-    url "https://files.pythonhosted.org/packages/03/72/7dfd5ff1c9c37de97a731701f51af091325f123d9d4270361c9c69e4431f/pypdf-6.14.2.tar.gz"
-    sha256 "7873f502fe4385e79539b21d872392dc0c4e3714327c15881cbc7fbfd1f95b25"
+    url "https://files.pythonhosted.org/packages/1e/e1/ec8f4d155c997c45917153a5521e60d6ee6389d68abdcbc8e44e564caffc/pypdf-6.21.4.tar.gz"
+    sha256 "c8817e3f888d47a087872ded69812c1ef30cacb871d6e053e0c00bbaf0bc2163"
   end
 
   resource "pytest" do
@@ -300,6 +300,9 @@ class Hydralab < Formula
   end
 
   test do
+    ENV["HYDRA_HOME"] = (testpath/"hydra").to_s
+    ENV["HYDRALAB_APP_DATA_ROOT"] = (testpath/"app-data").to_s
+    ENV["HYDRALAB_SECRET_STORE"] = "memory"
     assert_match "usage", shell_output("#{bin}/hydralab --help")
 
     # Check Linux keyring dependencies without opening a keyring or D-Bus session.
